@@ -863,3 +863,9 @@ h2[id] { scroll-margin-top: 5.5rem; }
 }
 
 .viewer-caption { margin-top: -2rem; font-size: 0.8rem; color: var(--text-muted); }
+
+/* Full-length board images: two very wide strips stacked, each linking to its full-resolution file. */
+.board-figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: transparent; }
+.board-figure a { display: block; cursor: zoom-in; border-radius: 6px; }
+.board-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.board-figure a + a { margin-top: 0.6rem; }
