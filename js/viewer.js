@@ -75,6 +75,11 @@ function orientationFor(url) {
   return hit ? hit.rotation : [0, 0, 0];
 }
 
+// Models shown in their own exported colours rather than the site-wide clay. The Mount of
+// Olives Pendant is a circuit board: its black mask and gold traces are the design, and in
+// clay it reads as a plain grey bar.
+const MODEL_KEEP_MATERIALS = ["mount-of-olives"];
+
 function materialOverridesFor(url) {
   const hit = MODEL_MATERIAL_OVERRIDES.find((m) => url.includes(m.match));
   return hit ? hit.overrides : {};
@@ -196,6 +201,7 @@ function mountViewer(container) {
     (gltf) => {
       const model = gltf.scene;
       const materialOverrides = materialOverridesFor(modelUrl);
+      const keepMaterials = MODEL_KEEP_MATERIALS.some((m) => modelUrl.includes(m));
       model.traverse((node) => {
         if (node.isMesh) {
           if (node.geometry) {
@@ -220,11 +226,18 @@ function mountViewer(container) {
               const g = new THREE.BufferGeometry();
               g.setAttribute("position", src.attributes.position);
               if (src.index) g.setIndex(src.index);
+              // Keep material groups, so a multi-material model can still show its own colours.
+              for (const gr of src.groups) g.addGroup(gr.start, gr.count, gr.materialIndex);
               node.geometry = toCreasedNormals(mergeVertices(g), CREASE_ANGLE);
             }
 
           }
-          node.material = CLAY_MATERIAL(materialOverrides);
+          if (keepMaterials) {
+            // Authored colours instead of clay (see MODEL_KEEP_MATERIALS).
+            for (const m of [].concat(node.material)) m.envMapIntensity = 0.45;
+          } else {
+            node.material = CLAY_MATERIAL(materialOverrides);
+          }
           node.castShadow = false;
           node.receiveShadow = false;
         }

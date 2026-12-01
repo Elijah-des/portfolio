@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mount of Olives Pendant · Avikhai Elijah</title>
+  <meta name="description" content="A wearable pendant where the circuit board is the jewelry: a black, gold-traced PCB, 8 mm wide, that lights a small OLED with the Hebrew date when tapped with a phone." />
+  <link rel="icon" type="image/svg+xml" href="/assets/meta/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/meta/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/meta/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mount of Olives Pendant · Avikhai Elijah" />
+  <meta property="og:description" content="A wearable pendant where the circuit board is the jewelry: a black, gold-traced PCB, 8 mm wide, that lights a small OLED with the Hebrew date when tapped with a phone." />
+  <meta property="og:image" content="https://portfolio.avikhai-elijah.workers.dev/assets/projects/mount-of-olives/easyeda-3d-model.jpg" />
+  <meta property="og:url" content="https://portfolio.avikhai-elijah.workers.dev/work/mount-of-olives-pendant" />
+  <link rel="canonical" href="https://portfolio.avikhai-elijah.workers.dev/work/mount-of-olives-pendant" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mount of Olives Pendant · Avikhai Elijah" />
+  <meta name="twitter:description" content="A wearable pendant where the circuit board is the jewelry: a black, gold-traced PCB, 8 mm wide, that lights a small OLED with the Hebrew date when tapped with a phone." />
+  <meta name="twitter:image" content="https://portfolio.avikhai-elijah.workers.dev/assets/projects/mount-of-olives/easyeda-3d-model.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "../lib/three/build/three.module.js",
+      "three/addons/": "../lib/three/addons/"
+  } }
+  </script>
+</head>
+<body data-root="../" data-page="work">
+  <div data-include="nav"></div>
+
+  <section class="project-header" style="padding-bottom:0;">
+    <div class="wrap">
+      <span class="eyebrow">Featured Project · Wearable electronics</span>
+      <h1>Mount of Olives Pendant</h1>
+      <p class="hook">A pendant where the circuit board is the jewelry.</p>
+      <div class="meta-strip">
+        <span class="meta-item meta-role"><strong>Role:</strong> Solo project (concept, industrial design, PCB layout, manufacturing prep)</span>
+        <span class="meta-item">Fall 2026</span>
+        <span class="meta-item">PCB · Jewelry · Wearable</span>
+        <span class="tag status-concept">Designed, not yet fabricated</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:1.5rem;">
+    <div class="wrap">
+      <figure class="wide-figure" style="margin-top:0;">
+        <img width="1408" height="768" src="../assets/projects/mount-of-olives/concept-render.jpg" alt="AI-generated concept render of the pendant: a black circuit board with gold traces set in a polished silver frame on a chain, its small display showing the Hebrew date" />
+        <figcaption>AI-generated concept render (Google Gemini), not a photo of a built piece: the board set in its poured-silver frame, the display showing the Hebrew date (15 Cheshvan). Details such as the battery differ from the real design.</figcaption>
+      </figure>
+
+      <h2 class="mt-lg">Overview</h2>
+      <div class="section-block">
+        <p>A wearable pendant where the circuit board is the jewelry: a black, gold-traced PCB, 8 mm wide, held in a soldered silver frame, that lights a small OLED with the Hebrew date when I tap it with a phone. I drew the board's copper as ornament, so the electronics and the decoration are the same object.</p>
+      </div>
+      <dl class="spec-list">
+        <div><dt>Role</dt><dd>Concept, industrial design, PCB layout, manufacturing prep</dd></div>
+        <div><dt>Tools</dt><dd>EasyEDA (schematic, layout, 3D), JLCPCB (fabrication and assembly), Python and OpenCV (art and signature conversion)</dd></div>
+        <div><dt>Board</dt><dd>4-layer, 0.8 mm, black solder mask, ENIG gold finish</dd></div>
+        <div><dt>Function</dt><dd>NFC tap wakes an OLED date display; rechargeable 35 mAh cell</dd></div>
+        <div><dt>Status</dt><dd>Single-board design complete and order-ready, not yet fabricated; split-board version in progress</dd></div>
+      </dl>
+
+      <figure class="wide-figure">
+        <img width="1820" height="1080" src="../assets/projects/mount-of-olives/easyeda-3d-model.jpg" alt="Three views of the pendant's EasyEDA 3D model on its breakaway panel: the front face, the back face with parts and gold trace art, and a close-up of the back" loading="lazy" />
+        <figcaption>EasyEDA 3D model, still on its breakaway panel. Left: front face with the signature, display connector and wake switch. Centre: back face with the parts and gold trace art. Right: back-face close-up.</figcaption>
+      </figure>
+      <div class="hero-visual">
+        <div class="viewer-3d" data-model="../assets/projects/mount-of-olives/mount-of-olives.glb"></div>
+      </div>
+      <p class="viewer-caption">The EasyEDA 3D model as an interactive view, with the board in its black solder mask colour. The export carries the board outline and parts but not the gold trace art. Drag to rotate.</p>
+
+
+      <h2 class="mt-lg">Concept and research</h2>
+      <div class="section-block">
+        <p>The brief I set was a pendant under 1 cm wide that shows today's Hebrew date, with a black board inside an open silver frame and exposed metal traces as the art. The concept went through five rounds before I fixed a design, each recorded in a running concept book.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Round</th><th scope="col">Direction explored</th><th scope="col">What it decided</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 to 2</th><td>Solar power and battery-free ideas</td><td>Indoor solar gives about 20 to 25 µW/cm², too little for an OLED. I set it aside.</td></tr>
+            <tr><th scope="row">3</th><td>E-paper Hebrew date bar, 76 x 22 mm, coin cell</td><td>E-paper holds an image with no power, but the panel is 14.2 mm wide, over the 1 cm limit.</td></tr>
+            <tr><th scope="row">4</th><td>OLED bar under 1 cm wide, woken by an NFC tap</td><td>A 0.63 in OLED (120 x 28 px) fits a 7.4 mm board, and a rechargeable cell runs it for weeks. A phone tap on an NFC tag (ST25DV) wakes the display for about 1 µA standby, with no button wear.</td></tr>
+            <tr><th scope="row">5</th><td>Single 8 x 78 mm bar vs. staggered two-board stack</td><td>I built the single bar first as the lowest-risk version and kept the two-board stack for the next iteration.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Key decisions</h3>
+      <ul class="detail-list">
+        <li><strong>NFC over Bluetooth:</strong> no app needed on iPhone, a battery-free tap, and the tag can be rewritten from any phone.</li>
+        <li><strong>A bare 27 x 5 x 5 mm, 35 mAh lithium cell</strong> with protection added on the board, giving roughly 90 days at 10 views a day (my estimate).</li>
+        <li><strong>Charging and programming through exposed pads only,</strong> so no connector breaks the silhouette.</li>
+        <li><strong>The NFC antenna is a two-layer spiral buried in the board's inner layers,</strong> so it adds no thickness and no visible coil.</li>
+      </ul>
+
+      <h2 class="mt-lg">Artwork: the traces are the ornament</h2>
+      <div class="section-block">
+        <p>I made the decoration from the board's own copper, so it costs nothing extra to manufacture and reads as part of the circuit rather than a print on top of it.</p>
+      </div>
+      <figure class="wide-figure">
+        <img width="1200" height="736" src="../assets/projects/mount-of-olives/art-study-contour.png" alt="A Mount of Olives contour drawn as concentric gold lines on black, with a 1 mm scale bar" loading="lazy" />
+        <figcaption>Early art study: a Mount of Olives contour drawn as gold trace lines for a 6.4 x 3.5 mm strip.</figcaption>
+      </figure>
+
+      <ol class="detail-list">
+        <li><strong>Topographic study.</strong> The first art direction was a stylised contour of the Mount of Olives, drawn in Python as gold trace lines. It set the visual language: concentric, flowing lines at an even pitch.</li>
+        <li><strong>Copper instead of print.</strong> Silkscreen ink is coarse and sits on top of the board. Drawing the art as unconnected copper traces gives finer lines, the same gold finish as the circuit, and a crisp edge.</li>
+        <li><strong>Echo-ring pattern.</strong> I rerouted the live signal traces so their paths look deliberate, and added decorative traces around them as echoing rings that fill most of the board. The goal was "complex and techy, but orderly."</li>
+        <li><strong>Negative space.</strong> I left the top strip of the board empty on purpose, as a quiet zone for the signature and a resting point for the eye.</li>
+        <li><strong>Layer count.</strong> I considered a 5 to 6 layer board for more art room, but kept 4 layers: two outer layers carry the art and parts, and two inner layers hold the NFC antenna and power planes.</li>
+      </ol>
+
+      <h2 class="mt-lg">Material and finish</h2>
+      <div class="section-block">
+        <p>The finish is black solder mask with ENIG gold showing through openings in the mask, so the gold traces sit like inlay in a dark field.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Decision</th><th scope="col">Choice</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Surface finish</th><td>ENIG (gold)</td><td>Doesn't tarnish like bare copper; HASL can't hold the 0.4 mm pitch of the charger chip.</td></tr>
+            <tr><th scope="row">Mask colour</th><td>Black</td><td>I compared it against white; black gives the gold the most contrast and reads as more premium.</td></tr>
+            <tr><th scope="row">Exposed gold, back face</th><td>Most of the face, including over the NFC coil</td><td>The back is the display side of the art. The coil is buried in the inner layers, so opening the mask above it doesn't affect it.</td></tr>
+            <tr><th scope="row">Exposed gold, front face</th><td>Only the edges left visible around the display and battery</td><td>The rest is covered by parts, so exposing it would add risk with no visual gain.</td></tr>
+            <tr><th scope="row">Silkscreen</th><td>Removed</td><td>Part labels and outlines would compete with the trace art. I left the silkscreen files out of the order.</td></tr>
+            <tr><th scope="row">Protection</th><td>Optional thin clear coat over exposed gold</td><td>Explored as a way to protect traces from wear and skin contact.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="mt-lg">Signature</h2>
+      <div class="section-block">
+        <p>The maker's mark is my hand signature turned into exposed gold copper on the front face, in the quiet strip at the top of the board.</p>
+      </div>
+      <ol class="detail-list">
+        <li><strong>Source.</strong> I drew the signature by hand in three line weights and photographed it.</li>
+        <li><strong>Vectorising.</strong> Python and OpenCV traced each stroke, cleaned it and thinned it to a centreline, then rebuilt it as copper tracks at a fixed width.</li>
+        <li><strong>Weight study.</strong> The bold version filled in at pendant scale, so I compared a thinner stroke and the middle weight. I chose the middle weight: legible at 8 mm wide without looking heavy.</li>
+        <li><strong>Placement.</strong> The finished signature sits as top-layer gold in the art area, with the mask opened around it, clear of the frame posts and the silhouette edge.</li>
+      </ol>
+      <figure class="wide-figure">
+        <img width="1920" height="552" src="../assets/projects/mount-of-olives/signature-weight-study.png" alt="Two versions of the hand signature rendered as gold copper on a black board: a middle-weight stroke on the left and a thinned bold stroke on the right" loading="lazy" />
+        <figcaption>Signature weight study after vectorising: the middle weight (left) against the bold version thinned (right).</figcaption>
+      </figure>
+
+      <h2 class="mt-lg">Engineering the board</h2>
+      <div class="section-block">
+        <p>The whole device fits on one 8 x 78 mm, 4-layer board with 44 parts, laid out so the face people see stays clean and the parts gather on the back.</p>
+      </div>
+      <figure class="wide-figure figure-narrow">
+        <img width="800" height="574" src="../assets/projects/mount-of-olives/pcb-layout.jpg" alt="Screenshot of EasyEDA's PCB editor showing the long, narrow pendant board in red with grey breakaway rails along both sides" loading="lazy" />
+        <figcaption>The layout in EasyEDA's PCB editor, with the breakaway rails on either side.</figcaption>
+      </figure>
+
+      <h3 class="subhead">Layer plan</h3>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Layer</th><th scope="col">What it carries</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Front (top)</th><td>OLED display, battery pads, wake switch, signature, edge art</td></tr>
+            <tr><th scope="row">Inner 1</th><td>NFC antenna spiral, half A</td></tr>
+            <tr><th scope="row">Inner 2</th><td>NFC antenna spiral, half B, plus power and ground</td></tr>
+            <tr><th scope="row">Back (bottom)</th><td>Microcontroller, NFC chip, charger, crystal, passives, echo-ring art</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Main parts</h3>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Part</th><th scope="col">Job</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">STM32U031 microcontroller</th><td>Keeps the date and drives the display</td></tr>
+            <tr><th scope="row">ST25DV NFC tag</th><td>Wakes the board on a phone tap; rewritable from any phone</td></tr>
+            <tr><th scope="row">0.63 in OLED, 120 x 28 px</th><td>Shows the Hebrew date for about 10 seconds per tap</td></tr>
+            <tr><th scope="row">BQ25180 charger + LY0181A protection</th><td>Charges and protects the bare 35 mAh cell</td></tr>
+            <tr><th scope="row">32.768 kHz crystal</th><td>Low-power clock for timekeeping</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Design rules and fixes</h3>
+      <ul class="detail-list">
+        <li>The NFC antenna is a two-layer rectangular spiral (about 6.2 x 28.4 mm, 0.3 mm pitch) on the inner layers, joined by one via. Nothing sits inside its window, so the field isn't blocked.</li>
+        <li>Signal tracks are 0.15 mm with 45° bends, kept 0.38 mm from the board edge.</li>
+        <li>I tried automatic routing and then corrected it by hand: the autorouter deleted the antenna and ran tracks too close to the edge, so I rebuilt and locked the antenna and redid the routes.</li>
+        <li>Design rule check finished clean except for two known false positives where the antenna meets its own vias; I removed a duplicate antenna via.</li>
+      </ul>
+
+      <h2 class="mt-lg">Frame and mounting</h2>
+      <div class="section-block">
+        <p>The board is held in a two-part silver frame that grips it at the corners, so the frame reads as a setting and the board as the stone.</p>
+      </div>
+      <ul class="detail-list">
+        <li><strong>Corner holes.</strong> Four 1.3 mm non-plated holes, one in each corner, take posts on the frame.</li>
+        <li><strong>Posts, not screws.</strong> I considered screws and bosses; posts cast as part of the frame are cleaner and need no hardware.</li>
+        <li><strong>Soldered halves.</strong> The front and back halves of the frame are soldered together around the board, enclosing it permanently.</li>
+        <li><strong>Made to the board.</strong> The frame is built after the boards arrive, measured from the real part.</li>
+        <li><strong>Antenna clearance.</strong> A closed metal ring around the NFC antenna would short out its field, so the frame needs a break (a small gap) somewhere in its loop.</li>
+      </ul>
+
+      <h2 class="mt-lg">Manufacturing: designing for the factory</h2>
+      <div class="section-block">
+        <p>At 8 mm wide the board was below the factory's 10 mm minimum for automated assembly, so I gave it temporary breakaway rails that make it wide enough to build and snap off afterwards.</p>
+      </div>
+      <h3 class="subhead">Panel design</h3>
+      <ul class="detail-list">
+        <li>5 mm rails on both long sides, separated from the board by milled slots.</li>
+        <li>Five breakaway tabs, each 5 mm wide (the factory minimum for mouse bites), with 7 small holes at 0.7 mm spacing.</li>
+        <li>The rails are removed by hand after assembly; the pendant itself stays 8 mm.</li>
+      </ul>
+      <h3 class="subhead">Iterations found in the 3D model</h3>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Problem seen</th><th scope="col">Fix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The slots between board and rails showed as solid in 3D</th><td>Redrew them as non-plated cut-out regions</td></tr>
+            <tr><th scope="row">The mouse-bite holes cut into the pendant's edge, leaving a scalloped edge that can't be filed flat</th><td>Moved the hole row to the rail side of each tab</td></tr>
+            <tr><th scope="row">The edges above and below each tab didn't line up</th><td>Re-aligned the slots so the board edge is one straight line</td></tr>
+            <tr><th scope="row">Tabs narrower than the factory minimum</th><td>Widened to 5 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="wide-figure figure-narrow">
+        <img width="495" height="810" src="../assets/projects/mount-of-olives/tab-closeup.png" alt="Diagram of one breakaway tab: the board on the left, the rail on the right, slots above and below, and a row of seven mouse-bite holes on the rail side" loading="lazy" />
+        <figcaption>Tab close-up after the fix: the mouse-bite holes sit on the rail side, so the pendant's edge breaks off straight.</figcaption>
+      </figure>
+
+      <h3 class="subhead">Order review</h3>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Choice</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Thickness</th><td>0.8 mm, to keep the pendant slim</td></tr>
+            <tr><th scope="row">Layers</th><td>4</td></tr>
+            <tr><th scope="row">Minimum via</th><td>0.2 mm</td></tr>
+            <tr><th scope="row">Finish and mask</th><td>ENIG, black</td></tr>
+            <tr><th scope="row">Assembly</th><td>Back side only, economic assembly</td></tr>
+            <tr><th scope="row">Files</th><td>Silkscreen layers removed, production files confirmed before fabrication</td></tr>
+            <tr><th scope="row">Parts check</th><td>Connector part number checked, one placeholder part excluded from assembly</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="mt-lg">Reflection and next steps</h2>
+      <div class="section-block">
+        <p>The single bar proved the idea: one board can be a circuit, an antenna and an ornament at once, if the layout is treated as a drawing from the start.</p>
+      </div>
+      <ul class="detail-list">
+        <li><strong>What worked.</strong> Using copper as the art kept it precise and free to make; the 3D model caught manufacturing problems before any money was spent.</li>
+        <li><strong>What it taught.</strong> At jewelry scale, factory rules (minimum width, tab size, mouse-bite placement) shape the object as much as the design does.</li>
+        <li><strong>Next.</strong> A shorter, split-board version: two stacked 8 mm boards joined by brass pins, with the display flat on the front. I will add that version to this case study when it is built.</li>
+      </ul>
+
+      <div class="project-footer-nav">
+        <a class="text-link" href="index.html">← Back to Work</a>
+        <a class="btn" href="synthetic-nature-kpmb.html">Next project: Synthetic Nature / KPMB →</a>
+      </div>
+    </div>
+  </section>
+
+  <div data-include="footer"></div>
+
+  <script src="../js/include.js"></script>
+  <script type="module" src="../js/viewer.js"></script>
+</body>
+</html>
