@@ -204,24 +204,13 @@ function mountViewer(container) {
   controls.autoRotateSpeed = 0.8;
   controls.addEventListener("start", () => (controls.autoRotate = false));
 
-  // Sketch to object. Once loaded, the live model starts as the same pencil sketch and draws
-  // itself into the finished model over DRAW_IN_MS. A viewer marked data-sketch-scroll instead
-  // follows the page: a sketch while it sits low on the screen, the finished model by the time it
-  // reaches the upper part of the screen, and the finished model for good once someone drags it.
+  // Sketch to object. Once loaded, the live model starts as the same pencil sketch as the
+  // loading image and draws itself into the finished model over DRAW_IN_MS.
   const sketch = createSketchPass(renderer, { samples: 4 });
-  const scrollMode = container.hasAttribute("data-sketch-scroll");
   const DRAW_IN_MS = prefersReducedMotion ? 400 : 1400;
   let loadedAt = 0;
-  let interacted = false;
-  controls.addEventListener("start", () => (interacted = true));
   function sketchAmount() {
-    const drawIn = loadedAt ? 1 - THREE.MathUtils.smoothstep(performance.now() - loadedAt, 0, DRAW_IN_MS) : 1;
-    if (!scrollMode || interacted) return drawIn;
-    const r = container.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const centre = r.top + r.height / 2;
-    const fromScroll = THREE.MathUtils.clamp((centre - vh * 0.4) / (vh * 0.45), 0, 1);
-    return Math.max(drawIn, fromScroll);
+    return loadedAt ? 1 - THREE.MathUtils.smoothstep(performance.now() - loadedAt, 0, DRAW_IN_MS) : 1;
   }
 
   let frameId;
