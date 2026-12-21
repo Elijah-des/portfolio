@@ -869,3 +869,19 @@ h2[id] { scroll-margin-top: 5.5rem; }
 .board-figure a { display: block; cursor: zoom-in; border-radius: 6px; }
 .board-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .board-figure a + a { margin-top: 0.6rem; }
+
+/* Viewer loading state: a pencil sketch of the model, faded out once the live model is in. */
+.viewer-3d .viewer-sketch { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.viewer-3d .viewer-sketch img { width: 100%; height: 100%; object-fit: contain; }
+.viewer-3d.has-sketch .viewer-loading { opacity: 0; }
+.viewer-3d.is-loaded .viewer-sketch { opacity: 0; }
+
+/* ===== 404 page: text beside a slowly turning pencil-sketch bracelet ===== */
+.notfound { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); min-height: 55vh; }
+.notfound-art { aspect-ratio: 1 / 1; width: 100%; max-width: 30rem; justify-self: center; opacity: 0; transition: opacity 0.8s ease; }
+.notfound-art.is-ready { opacity: 1; }
+.notfound-art canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) {
+  .notfound { grid-template-columns: 1fr; min-height: 0; }
+  .notfound-art { order: -1; max-width: 17rem; }
+}

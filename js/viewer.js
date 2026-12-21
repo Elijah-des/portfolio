@@ -7,6 +7,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeVertices, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { createSketchPass } from "./sketch-pass.js";
 
 // Shared PMREM environment (built lazily from the first renderer) so every viewer instance
 // gets consistent image-based lighting. A neutral studio environment keeps the clay material
@@ -128,6 +129,20 @@ function mountViewer(container) {
   loadingEl.textContent = "Loading model…";
   container.appendChild(loadingEl);
 
+  // Loading state: a pencil sketch of the model (made with the same sketch pass, saved next to the
+  // model as <name>-sketch.webp and <name>-sketch-square.webp for the square phone frame) shows
+  // while the model loads. If the file is missing, the plain "Loading model…" text stays.
+  const sketchBase = modelUrl.replace(/\.glb$/i, "");
+  const placeholder = document.createElement("picture");
+  placeholder.className = "viewer-sketch";
+  placeholder.innerHTML =
+    `<source media="(max-width: 720px)" srcset="${sketchBase}-sketch-square.webp" />` +
+    `<img src="${sketchBase}-sketch.webp" alt="" decoding="async" />`;
+  const placeholderImg = placeholder.querySelector("img");
+  placeholderImg.addEventListener("load", () => container.classList.add("has-sketch"));
+  placeholderImg.addEventListener("error", () => placeholder.remove());
+  container.appendChild(placeholder);
+
   const hintEl = document.createElement("div");
   hintEl.className = "viewer-hint";
   hintEl.textContent = "Drag to rotate";
@@ -189,11 +204,31 @@ function mountViewer(container) {
   controls.autoRotateSpeed = 0.8;
   controls.addEventListener("start", () => (controls.autoRotate = false));
 
+  // Sketch to object. Once loaded, the live model starts as the same pencil sketch and draws
+  // itself into the finished model over DRAW_IN_MS. A viewer marked data-sketch-scroll instead
+  // follows the page: a sketch while it sits low on the screen, the finished model by the time it
+  // reaches the upper part of the screen, and the finished model for good once someone drags it.
+  const sketch = createSketchPass(renderer, { samples: 4 });
+  const scrollMode = container.hasAttribute("data-sketch-scroll");
+  const DRAW_IN_MS = prefersReducedMotion ? 400 : 1400;
+  let loadedAt = 0;
+  let interacted = false;
+  controls.addEventListener("start", () => (interacted = true));
+  function sketchAmount() {
+    const drawIn = loadedAt ? 1 - THREE.MathUtils.smoothstep(performance.now() - loadedAt, 0, DRAW_IN_MS) : 1;
+    if (!scrollMode || interacted) return drawIn;
+    const r = container.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const centre = r.top + r.height / 2;
+    const fromScroll = THREE.MathUtils.clamp((centre - vh * 0.4) / (vh * 0.45), 0, 1);
+    return Math.max(drawIn, fromScroll);
+  }
+
   let frameId;
   function animate() {
     frameId = requestAnimationFrame(animate);
     controls.update();
-    renderer.render(scene, camera);
+    sketch.render(scene, camera, sketchAmount());
   }
 
   gltfLoader.load(
@@ -272,7 +307,11 @@ function mountViewer(container) {
 
       scene.add(model);
       loadingEl.remove();
+      loadedAt = performance.now();
       animate();
+      // The static sketch fades out as the live one takes its place.
+      container.classList.add("is-loaded");
+      setTimeout(() => placeholder.remove(), 900);
 
       // The lazy-mount observer above unobserves itself once a viewer loads — it only ever
       // needed to fire once. But without a second observer, the render loop it started keeps
@@ -308,6 +347,7 @@ function mountViewer(container) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    sketch.resize();
   });
   resizeObserver.observe(container);
 }
